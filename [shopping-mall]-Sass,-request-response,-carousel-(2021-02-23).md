@@ -29,7 +29,6 @@ parcel index.html
 [localhost:1234]         [localhost:3000]
                 <--------
                  response
-
 ```
 그러면 client에서 fetchAPI를 통해 데이터를 request하고, server에서는 요청한 데이터를 response 해주어야겠네?
 
