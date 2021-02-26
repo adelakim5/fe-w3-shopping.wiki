@@ -31,7 +31,7 @@ fetch("http://localhost:3000/event.json").then(res => res.json()).then(data => d
 ### 범용 함수 작성
 근데.. 작성하고 보니 아이템마다 저 구문을 반복하게 된다. 
 
-그래서 요청하는 콘텐츠마다 반복되는 공통된 부분을 담당하는 하나의 범용 함수를 만들기로 했다. 
+그래서 요청하는 아이템마다 반복되는 공통된 부분을 담당하는 하나의 범용 함수를 만들기로 했다. 
 
 ```js
 const api = (url) => (callback, ...fns) => (arg, ...optionalFns) => 
