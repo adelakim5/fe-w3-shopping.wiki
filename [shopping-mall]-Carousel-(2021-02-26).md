@@ -24,9 +24,10 @@
 그러면 로직은 다음과 같이 짤 수 있다. 
 
 1.nextButton을 누르면?
-  - 다음 SlideContent가 SlideBox에 나타난다 => SlideContent의 width만큼 왼쪽으로 이동한다.
+- 다음 SlideContent가 SlideBox에 나타난다 => SlideContent의 width만큼 왼쪽으로 이동한다.
+
 2. prevButton을 누르면?
-  - 이전 SlideContent가 SlideBox에 나타난다 => SlideContent의 width만큼 오른쪽으로 이동한다. 
+- 이전 SlideContent가 SlideBox에 나타난다 => SlideContent의 width만큼 오른쪽으로 이동한다. 
 
 이동은 무엇으로? transform으로 이동시킨다. 
 
