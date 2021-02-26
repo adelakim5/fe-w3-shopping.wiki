@@ -35,7 +35,7 @@
 let currIndex = 0; // 현재 slideBox에 보여지는 아이템의 index
 const slideLen = slideList.childElementCount; // slideList의 자식 개수 === slideContent의 개수 
 const speed = 300;
-const slideWidth = 400;
+const width = 400;
 
 nextButton.addEventListener("click", () => {
   if(currIndex <= slideLen - 1) {
@@ -89,3 +89,49 @@ slideBox에 첫번째 아이템이 보여지도록 초기화시키기 위해서�
 ![](https://postfiles.pstatic.net/MjAyMTAyMjdfMjcy/MDAxNjE0MzU2NzI2OTU4.46VjWvgdPVQ8NP1ISaV8UPylWmhmqmCVomyEUYHEA-Mg.Y3QkYE1SXLliIj4dmrKlBBSmwWMcV0I7azGjlWA3M6Mg.PNG.diddnjs02/image.png?type=w773)
 
 복사본을 붙였기 때문에 tranform으로 이동하는 거리도 조정해주어야 한다. 
+
+유의할 점
+1. currIndex = 0, 첫번째 아이템의 index를 0으로 정했다면, 첫번째 아이템 전에 붙은 마지막 아이템의 index = -1
+2. 초기 세팅된 슬라이드는 {width}px만큼 왼쪽으로 이동한 상태이므로, left의 초기상태가 0이 아닌 **-width**
+
+따라서 다음과 같이 작성할 수 있다. 
+
+```js
+// event delegation
+
+buttons.addEventLister("click", ({target}) => {
+  // 개별 버튼들에 이벤트 위임
+  if(target.classList.contains("btn_prev")) {
+     if(currIndex >= 0) {
+        slideList.style.transition = `${speed}ms`;
+        slideList.style.transform = `translateX(-${width * currIndex}px)`;
+     }
+     if(currIndex === 0) { // 첫번째 요소, 즉 마지막 아이템이면
+        setTimeout(() => {
+          slideList.style.transition = `0ms`;
+          slideList.style.transform = `translateX(-${width * slideLen}px)`; // 마지막 위치로 이동 
+        }, speed)
+        currIndex = slideLen;
+     }
+     --currIndex
+  } 
+
+  if(target.classList.contains("btn_next")) {
+     if(currIndex <= slideLen-1) {
+        slideList.style.transition = `${speed}ms`;
+        slideList.style.transform = `translateX(-${width * (currIndex + 2)}px)`;
+     }
+
+     if(currIndex === slideLen-1) { // 마지막요소, 즉 첫번째 아이템이면
+        setTimeout(() => {
+           slideList.style.transition = `0ms`;
+           slideList.style.tranform = `translateX(-${width}px)`; // 초기상태로 돌아감
+        }, speed);
+        currIndex = -1;
+     }
+     ++currIndex;
+  }
+})
+```
+이렇게하면, 첫번째 아이템의 복제본이거나 마지막 아이템의 복제본일 때, 0.3초 이후 진짜 첫번째 아이템/마지막 아이템이 있는 위치로 이동한다. 
+단, 이때 transition을 0ms로 함으로써 애니메이션 효과를 제거하고 한번에 이동시킨다 => 자연스럽게 다음 슬라이드로 넘어가는 것처럼 보여진다. 
