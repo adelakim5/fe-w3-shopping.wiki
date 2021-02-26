@@ -113,3 +113,13 @@ const mileageItems = api(urls.mileageList)(setHtmls, htmlMaker.mileageListHtml, 
 const mallEventItems = api(urls.mallEventList)(setHtmls, htmlMaker.mallEventListHtml, insertContents)(mallEventSlideHtml);
 ```
 
+### 근데 아쉬운건..
+코드의 가독성이 더더더더더욱 힘들어 지는 느낌이 드는건 기분탓일까? ㅋㅋㅋㅋㅋ ㅜㅜ
+
+사실 mileageItems의 예시에서 optional 함수를 넣었다(`registerBasicCarousel`). 
+
+저 함수가 순수함수가 되려면 해당 함수 안에서 사용되는 인자를 매개변수로 받아오는 부분을 작성해야 하는데, 그러니까 api 함수의 길이가 끝도 없어지는것..!
+
+무언가 잘못되어가고 있는 것 같은 느낌이 들었다. 좋은 방법이 또 없을까 싶긴 한데, 또 캐러셀은 class로 구현하다 보니까능.. 각기 다른 캐러셀들은 개별적으로 생성해주어야하는데.. 흐엉 ㅜㅜ 건너지 말아야 할 강을 건넌 것 같은 기분이 들었다. 수습할 수 있을까 ..
+
+
