@@ -116,7 +116,7 @@ const mallEventItems = api(urls.mallEventList)(setHtmls, htmlMaker.mallEventList
 ### 근데 아쉬운건..
 코드의 가독성이 더더더더더욱 힘들어 지는 느낌이 드는건 기분탓일까? ㅋㅋㅋㅋㅋ ㅜㅜ
 
-사실 mileageItems의 예시에서 optional 함수를 넣었다(`registerBasicCarousel`). 
+사실 mileageItems의 예시에서 넣은 optional 함수(`registerBasicCarousel`)에서 사용하는 인자들은 전역변수다(!!). 
 
 저 함수가 순수함수가 되려면 해당 함수 안에서 사용되는 인자를 매개변수로 받아오는 부분을 작성해야 하는데, 그러니까 api 함수의 길이가 끝도 없어지는것..!
 
